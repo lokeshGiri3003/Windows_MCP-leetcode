@@ -51,7 +51,7 @@ LEETCODE_CSRF_TOKEN=your_csrf_token_here
 5. Run this check in PowerShell to confirm both authentication and email verification:
 
 ```powershell
-python -c "import os, httpx; from dotenv import load_dotenv; load_dotenv(override=True); s=os.getenv('LEETCODE_SESSION',''); c=os.getenv('LEETCODE_CSRF_TOKEN',''); r=httpx.post('[https://leetcode.com/graphql](https://leetcode.com/graphql)', json={'query':'{ userStatus { isSignedIn username isVerified } }'}, headers={'Cookie':f'LEETCODE_SESSION={s}; csrftoken={c}','x-csrftoken':c,'Referer':'[https://leetcode.com](https://leetcode.com)'}, timeout=15); print(r.text)"
+python -c "import os, httpx; from dotenv import load_dotenv; load_dotenv(override=True); s=os.getenv('LEETCODE_SESSION',''); c=os.getenv('LEETCODE_CSRF_TOKEN',''); r=httpx.post('https://leetcode.com/graphql', json={'query':'{ userStatus { isSignedIn username isVerified } }'}, headers={'Cookie':f'LEETCODE_SESSION={s}; csrftoken={c}','x-csrftoken':c,'Referer':'https://leetcode.com'}, timeout=15); print(r.text)"
 ```
 
 Confirm the output shows both `"isSignedIn":true` and `"isVerified":true` before proceeding.
